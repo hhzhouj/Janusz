@@ -59,10 +59,16 @@ These remain in force — they are workflow rules, not permission gates:
   without asking is not license to act without looking.
 
 **Scope note:** this file governs assistant behavior. The approval dialogs
-Claude Code shows for individual tool calls are controlled by the harness's
-permission settings (`.claude/settings.json`, or the session's permission
-mode) — not by this document. If prompts keep appearing despite this section,
-those settings are what needs changing.
+Claude Code shows for individual tool calls are a separate mechanism, and they
+are configured in `.claude/settings.json`, which sets
+`permissions.defaultMode` to `bypassPermissions` so tool calls run without a
+confirmation prompt. The two work together: this section says *don't ask*, the
+settings file says *don't prompt*. Changing one without the other brings the
+interruptions back.
+
+To restore prompting — for a risky session, or on a shared machine — set
+`defaultMode` to `default` in that file, or override it per-machine in
+`.claude/settings.local.json` (gitignored, wins over the committed file).
 
 ## Establishing the project
 
@@ -103,7 +109,10 @@ None yet. Fill this in as tooling is added, with exact, copy-pasteable commands:
 ```
 .
 ├── README.md
-└── CLAUDE.md    # this file
+├── CLAUDE.md          # this file
+├── .gitignore         # ignores .claude/settings.local.json
+└── .claude/
+    └── settings.json  # harness config: no permission prompts (see above)
 ```
 
 Update this tree when a real directory structure appears, and describe what each
