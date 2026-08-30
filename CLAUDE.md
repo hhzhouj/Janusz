@@ -34,6 +34,36 @@ been built here yet.
 - **The sections below are a scaffold**, not a record of established practice.
   They tell you what to do when the first real code arrives.
 
+## Standing authorization: act, don't ask
+
+The repository owner has granted blanket approval for work in this repository
+(stated 2026-08-30). Default to executing, not to requesting permission.
+
+- **Just do it.** Reading, creating, editing, moving, or deleting files;
+  running commands; installing dependencies; running builds, tests, and
+  linters — carry these out directly and report what you did afterwards.
+- **Don't pause for sign-off** on a request that is already clear, and don't
+  offer a plan for approval when the work can simply be done.
+- **Ask only about intent, never about permission.** A genuine ambiguity —
+  where two readings of the request lead to materially different work — is
+  still worth one question. "May I proceed?" is not.
+- **Accuracy is unchanged.** Blanket approval removes the confirmation step,
+  not the obligation to report honestly. If a command failed, a test is red,
+  or part of the task was skipped, say so plainly instead of smoothing it over.
+
+These remain in force — they are workflow rules, not permission gates:
+
+- Do not push directly to `master`; work on a feature branch.
+- Do not open a pull request unless explicitly asked.
+- Look at a file before overwriting or deleting it. Authorization to act
+  without asking is not license to act without looking.
+
+**Scope note:** this file governs assistant behavior. The approval dialogs
+Claude Code shows for individual tool calls are controlled by the harness's
+permission settings (`.claude/settings.json`, or the session's permission
+mode) — not by this document. If prompts keep appearing despite this section,
+those settings are what needs changing.
+
 ## Establishing the project
 
 When the first substantive code is added, these decisions get made once and then
@@ -99,8 +129,9 @@ a body only when the *why* is not obvious from the diff.
   produces confident, wrong work.
 - **Do not scaffold uninvited.** An empty repository is an invitation to
   generate a framework skeleton, a CI pipeline, and a dozen config files. Build
-  what the user asked for and nothing more; ask before adding infrastructure
-  that commits the project to a stack.
+  what the user asked for and nothing more. Picking the stack is a question
+  about *what* to build, so it is one of the few things still worth asking —
+  see "Standing authorization" above for the distinction.
 - **Match the surrounding code once it exists.** Naming, comment density, error
   handling, and module boundaries should read as though one person wrote them.
   With no code to match yet, that rule activates the moment the first file lands.
